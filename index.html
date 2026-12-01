@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attention Levels</title>
+<style>
+:root {
+  --bg: #fafbfd;
+  --fg: #1c2230;
+  --mute: #586174;
+  --line: #d8dce4;
+  --code: #eceff6;
+  --c: 47 91 211;
+  color-scheme: light dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171d;
+    --fg: #e4e7ee;
+    --mute: #9aa3b3;
+    --line: #2c323d;
+    --code: #1f242d;
+    --c: 125 156 240;
+  }
+}
+
+body {
+  max-width: 46rem;
+  margin: auto;
+  padding: 3rem 1.25rem;
+  font: 1.0625rem/1.6 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+h1 {
+  line-height: 1.2;
+}
+
+code {
+  font: .875em ui-monospace, Menlo, Consolas, monospace;
+  background: var(--code);
+  padding: .1em .4em;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+article {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 1.25rem;
+}
+
+h2 {
+  width: fit-content;
+  margin: 1.25rem 0 0;
+  padding: 0 .5em;
+  line-height: 1.4;
+  border: 2px solid rgb(var(--c));
+  border-radius: 6px;
+  background: rgb(var(--c) / var(--a, 0));
+}
+
+article:last-child h2 {
+  color: var(--bg);
+}
+
+article p + p {
+  color: var(--mute);
+  font-size: .9375rem;
+}
+</style>
+
+<!-- A-Level: A1 -->
+<h1>Attention Levels</h1>
+<p>
+  When working with AI agents to produce artefacts, it is <em>critically important</em> to be explicit about the level of <em>human attention</em> that went into them.
+</p>
+<p>
+  Without such labels, humans have a hard time judging the level of <em>attention they should invest</em> in reading an artefact. Human writing takes a lot more time than reading, and heavy AI usage inverts this relationship: asking for hours of human attention for something that took minutes to create is not just a waste of resources; it is inappropriate.
+</p>
+<p>
+  Furthermore, without such an explicit label it is more difficult to <em>decide if an artefact is adequate</em> for the context in which it is applied. Contexts and the associated accountability are not created equal. Abstractions, critical system functions, high-stakes change management etc. might require a different, explicit level of attention than helper scripts or throwaway prototypes.
+</p>
+
+<p>Apply such labels, for instance:</p>
+<ul>
+  <li>In <b>source code:</b> a comment near the top of the file or next to the parts that deviate from the level at the top, <code>// A-Level: A2</code>
+  <li>In <b>Git commit messages:</b> a trailer on the last line, <code>A-Level: A1</code>
+  <li>In <b>Google Docs:</b> text at the beginning of the document or a <a href="https://support.google.com/drive/answer/13495216?hl=en&co=GENIE.Platform%3DDesktop">Google Drive label</a>
+</ul>
+
+<main>
+  <article>
+    <h2>A0</h2>
+    <p>A human wrote this artefact. AI might have helped as a reviewer.</p>
+    <p>
+      Use this when thinking through problems and proposing solutions. Use this for human-to-human communication.
+    </p>
+  </article>
+  <article style="--a:.2">
+    <h2>A1</h2>
+    <p>A human can represent this artefact as if they had written it. AI has written or modified minor parts.</p>
+    <p>
+      Use this for critical abstractions or business logic. Use this for human-to-human communication.
+    </p>
+  </article>
+  <article style="--a:.5">
+    <h2>A2</h2>
+    <p>AI wrote this artefact. A human reviewed it carefully.</p>
+    <p>
+      Use this for non-critical logic, boilerplate and low-risk artefacts. Never use this for human-to-human communication.
+    </p>
+  </article>
+  <article style="--a:1">
+    <h2>A3</h2>
+    <p>AI wrote this artefact. A human might have reviewed it cursorily.</p>
+    <p>
+      Use this for throwaway artefacts such as prototypes or spikes. Never use this for human-to-human communication.
+    </p>
+  </article>
+</main>
