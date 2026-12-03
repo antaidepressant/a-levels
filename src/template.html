@@ -93,22 +93,4 @@ article p + p {
   font-size: .9375rem;
 }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.2.1/lib/marked.umd.min.js" integrity="sha512-41zSBY8xBj6uolIeQvWpwZ7aVSbm2bI60qQI7eRrVeFtGC46kZr6fX/Ln0XT1D/J1NYtP6o7GHFaKiiLWnhtrQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script type="module">
-  document.body.innerHTML = marked.parse(await (await fetch("index.md")).text());
-
-  const main = document.createElement("main");
-
-  let article;
-
-  for (const el of [...document.body.children]) {
-
-    if (el.tagName === "H2") {
-      article = main.appendChild(document.createElement("article"));
-    }
-
-    article?.append(el);
-  }
-
-  document.body.append(main);
-</script>
+<!-- content -->
