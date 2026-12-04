@@ -6,13 +6,8 @@ if (!template.includes("<!-- content -->")) {
   throw new Error("src/template.html has no <!-- content --> placeholder");
 }
 
-// Each <h2> starts an <article>; the articles go into one <main> after the intro.
-const [intro, ...sections] = marked.parse(markdown).split(/(?=<h2[ >])/);
-
-const content = `${intro}<main>\n${sections.map((section) => `<article>\n${section}</article>\n`).join("")}</main>`;
-
 // A replacer function, so that "$" sequences in the content stay literal.
-const html = template.replace("<!-- content -->", () => content);
+const html = template.replace("<!-- content -->", () => marked.parse(markdown));
 
 const headers = {
   // Browsers and the Workers Cache keep the page for 5 minutes. A deploy creates

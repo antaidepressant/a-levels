@@ -13,26 +13,9 @@ Apply such labels, for instance:
 - In **Git commit messages:** a trailer on the last line, `A-Level: A1`
 - In **Google Docs:** text at the beginning of the document or a [Google Drive label](https://support.google.com/drive/answer/13495216?hl=en&co=GENIE.Platform%3DDesktop)
 
-## A0
-
-A human wrote this artefact. AI might have helped as a reviewer.
-
-Use this when thinking through problems and proposing solutions. Use this for human-to-human communication.
-
-## A1
-
-A human can represent this artefact as if they had written it. AI has written or modified minor parts.
-
-Use this for critical abstractions or business logic. Use this for human-to-human communication.
-
-## A2
-
-AI wrote this artefact. A human reviewed it carefully.
-
-Use this for non-critical logic, boilerplate and low-risk artefacts. Never use this for human-to-human communication.
-
-## A3
-
-AI wrote this artefact. A human might have reviewed it cursorily.
-
-Use this for throwaway artefacts such as prototypes or spikes. Never use this for human-to-human communication.
+|  | A0 | A1 | A2 | A3 |
+|---|---|---|---|---|
+| **Attention** | A human can represent it fully. | A human can represent it as if written by themselves. | A human can represent the reviewed parts. | A human can represent only the rules, constraints and context that led to the result. |
+| **Audience** | Everyone. | Everyone. | Humans only for review. | Machines. |
+| **Provenance** | A human wrote this artefact. | AI has written or modified minor parts. | A human has written or modified minor parts. | AI wrote this artefact. |
+| **Suitability** | Thinking through problems and proposing solutions. | Critical abstractions or business logic. | Non-critical logic, boilerplate and low-risk artefacts. | Throwaway artefacts such as prototypes or spikes. |

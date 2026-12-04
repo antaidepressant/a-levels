@@ -8,7 +8,6 @@
 :root {
   --bg: #fafbfd;
   --fg: #1c2230;
-  --mute: #586174;
   --line: #d8dce4;
   --code: #eceff6;
   --c: 47 91 211;
@@ -21,7 +20,6 @@
   :root {
     --bg: #14171d;
     --fg: #e4e7ee;
-    --mute: #9aa3b3;
     --line: #2c323d;
     --code: #1f242d;
     --c: 125 156 240;
@@ -49,48 +47,57 @@ code {
   white-space: nowrap;
 }
 
-main {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-  gap: 1rem;
-  margin-top: 2.5rem;
+table {
+  width: calc(100% + 1rem);
+  margin: 2.5rem -.5rem 0;
+  border-collapse: separate;
+  border-spacing: .5rem 0;
 }
 
-article {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 0 1.25rem;
+th,
+td {
+  padding: .75rem .5rem;
+  text-align: left;
+  vertical-align: top;
 }
 
-article:nth-child(2) {
-  --a: .2;
+td {
+  border-top: 1px solid var(--line);
+  font-size: .9375rem;
 }
 
-article:nth-child(3) {
-  --a: .5;
+tbody tr:first-child td {
+  border-top: 0;
 }
 
-article:nth-child(4) {
-  --a: 1;
+/* The row labels take only the width they need. */
+td:first-child {
+  width: 1px;
+  white-space: nowrap;
 }
 
-h2 {
-  width: fit-content;
-  margin: 1.25rem 0 0;
-  padding: 0 .5em;
-  line-height: 1.4;
+/* The level headers A0 to A3. */
+th + th {
+  width: 25%;
+  padding: .25rem 0;
+  font-size: 1.5rem;
+  text-align: center;
   border: 2px solid rgb(var(--c));
-  border-radius: 6px;
+  border-radius: 8px;
   background: rgb(var(--c) / var(--a, 0));
 }
 
-article:last-child h2 {
-  color: var(--bg);
+th:nth-child(3) {
+  --a: .2;
 }
 
-article p + p {
-  color: var(--mute);
-  font-size: .9375rem;
+th:nth-child(4) {
+  --a: .5;
+}
+
+th:nth-child(5) {
+  --a: 1;
+  color: var(--bg);
 }
 </style>
 <!-- content -->
